@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APIキーの作り方 - Oshi Board</title>
+<meta name="description" content="Oshi Boardで使うYouTube Data API v3のAPIキーを、画像つきで説明します。">
+<link rel="icon" href="images/icon.png">
+<style>
+:root { color-scheme: light dark; --bg: #fff; --text: #0f0f0f; --sub: #606060; --line: #ddd; --panel: #f2f2f2; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f0f0f; --text: #f1f1f1; --sub: #aaa; --line: #383838; --panel: #272727; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/28px system-ui, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 24px; }
+h1, h2, h3, p, ol { margin: 0; }
+h1, h2, h3, header, .open { font-weight: 600; }
+h1 { margin: 24px 0 8px; font-size: 24px; line-height: 32px; }
+h2 { font-size: 20px; line-height: 28px; }
+h3 { margin-top: 24px; font-size: 16px; }
+a { color: inherit; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+header { display: flex; align-items: center; gap: 8px; }
+header img { display: block; width: 32px; height: 32px; }
+.steps { margin-top: 32px; padding: 0; list-style: none; counter-reset: step; }
+.steps > li, .trouble { padding: 32px 0; border-top: 1px solid var(--line); }
+.steps > li { counter-increment: step; }
+.steps h2::before { content: counter(step) ". "; }
+.open { display: inline-block; margin: 16px 0; padding: 0 16px; border-radius: 20px; background: var(--text); color: var(--bg); font-size: 14px; line-height: 40px; text-decoration: none; }
+.open:hover { opacity: .88; }
+.do { padding-left: 24px; }
+.do > li + li { margin-top: 16px; }
+.do img { display: block; max-width: 100%; height: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 12px; }
+.tip { margin: 16px 0; padding: 12px 16px; border-radius: 12px; background: var(--panel); }
+.steps h2 + .do { margin-top: 16px; }
+.trouble p, .lead, footer { color: var(--sub); }
+footer { padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 24px; }
+</style>
+</head>
+<body>
+<main>
+<header><img src="images/icon.png" alt="">Oshi Board</header>
+<h1>APIキーの作り方</h1>
+<p class="lead">Oshi Boardが配信の予定やタイムラインを出すために使う、自分専用のキーを作ります。Googleアカウントがあれば無料で、クレジットカードの登録はいりません。</p>
+
+<ol class="steps">
+<li>
+<h2>プロジェクトを作る</h2>
+<a class="open" href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noreferrer">プロジェクトの作成ページを開く</a>
+<ol class="do">
+<li>初めて使うときは、利用規約の確認が出ることがあります。読んで同意すると先に進めます。</li>
+<li>「プロジェクト名」に好きな名前（例：oshi-board）を入れて、「作成」を押します。ほかの欄はそのままで大丈夫です。
+<img src="images/project-name.png" width="548" height="230" alt="プロジェクト名にoshi-boardと入れ、作成を押す画面"></li>
+<li>右上に出る通知の「プロジェクトを選択」を押します。
+<img src="images/project-select.png" width="398" height="210" alt="通知の中のプロジェクトを選択ボタン"></li>
+</ol>
+<p class="tip">前にプロジェクトを作ったことがあると、作った直後も古いほうが選ばれたままです。「プロジェクトを選択」を忘れずに押してください。</p>
+</li>
+
+<li>
+<h2>YouTubeのデータを使えるようにする</h2>
+<a class="open" href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noreferrer">YouTube Data API v3のページを開く</a>
+<ol class="do">
+<li>左上に、手順1で付けた名前が出ているか確かめます。違うときは、そこを押して選び直します。</li>
+<li>「有効にする」を押します。画面が切り替わるまで少し待ちます。
+<img src="images/enable.png" width="726" height="348" alt="左上のプロジェクト名と、有効にするボタン"></li>
+</ol>
+</li>
+
+<li>
+<h2>APIキーを作る</h2>
+<a class="open" href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer">認証情報のページを開く</a>
+<p class="tip">「OAuth 同意画面」についての黄色い案内が出ますが、APIキーだけなら必要ありません。「同意画面を構成」は押さずに進めてください。</p>
+<ol class="do">
+<li>「認証情報を作成」を押して、「API キー」を選びます。
+<img src="images/create-menu.png" width="688" height="343" alt="認証情報を作成のメニューからAPI キーを選ぶ画面"></li>
+<li>「API の制限の選択」を押し、「youtube」と入れて絞り込みます。「YouTube Data API v3」にチェックを入れて、「OK」を押します。
+<img src="images/api-select.png" width="560" height="176" alt="youtubeで絞り込み、YouTube Data API v3にチェックを入れる画面"></li>
+<li>「アプリケーションの制限」は「なし」のまま、「作成」を押します。
+<img src="images/app-limit.png" width="575" height="562" alt="アプリケーションの制限がなしになっていることを確かめ、作成を押す画面"></li>
+</ol>
+</li>
+
+<li>
+<h2>Oshi Boardに貼り付ける</h2>
+<ol class="do">
+<li>「自分の API キー」の右端にあるボタンを押すと、キーがコピーされます。
+<img src="images/copy-key.png" width="585" height="188" alt="作成されたAPIキーと、右端のコピーボタン（キーは伏せてあります）"></li>
+<li>YouTubeに戻り、ダッシュボードの「APIキー」の欄に貼り付けて、「キーを保存して表示する」を押します。</li>
+</ol>
+<p class="tip">キーはパスワードと同じように扱ってください。スクリーンショットや配信の画面に写さないよう、気を付けてください。</p>
+</li>
+</ol>
+
+<section class="trouble">
+<h2>うまくいかないとき</h2>
+<h3>「YouTube Data API v3」が一覧に出てこない</h3>
+<p>手順2が終わっていないか、別のプロジェクトを開いています。左上のプロジェクト名を確かめてください。</p>
+<h3>保存したあとに「有効になっていません」と出る</h3>
+<p>有効にした直後は、使えるまで数分かかることがあります。少し待ってから「最新の情報に更新」を押してください。</p>
+<h3>キーをコピーする前に画面を閉じた</h3>
+<p><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer">認証情報のページ</a>の一覧にある「鍵を表示します」から、もう一度見られます。</p>
+<h3>キーを使うのをやめたい</h3>
+<p>Oshi Boardでは、「グループを編集」の「保存したAPIキーを削除」で消せます。キーそのものは、認証情報のページの一覧から削除できます。</p>
+</section>
+
+<footer>2026年12月28日の画面で確かめた手順です。Google Cloudの画面は変わることがあります。Oshi BoardはGoogleやYouTubeの公式のものではありません。</footer>
+</main>
+</body>
+</html>
